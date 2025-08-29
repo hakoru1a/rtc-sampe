@@ -1,0 +1,24 @@
+version: '3.9'
+
+services:
+  app:
+    build: .
+    container_name: node_socket_app
+    ports:
+      - '3030:3000'
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      - NODE_ENV=production
+    # Thêm các cấu hình cần thiết cho WebRTC
+    devices:
+      - /dev/video0:/dev/video0 # Truyền camera
+      - /dev/video1:/dev/video1 # Truyền camera phụ (nếu có)
+    privileged: true # Cấp quyền đặc biệt để truy cập thiết bị
+    cap_add:
+      - SYS_ADMIN # Quyền quản trị hệ thống
+      - NET_ADMIN # Quyền quản trị mạng
+    security_opt:
+      - seccomp:unconfined # Bỏ qua seccomp để truy cập media devices
+    network_mode: host # Sử dụng network mode host để truy cập trực tiếp
